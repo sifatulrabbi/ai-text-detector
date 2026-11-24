@@ -1,0 +1,33 @@
+[project]
+name = "ai-text-detector"
+version = "0.1.0"
+description = "Local AI-text detector CLI built on GPTTrace v8s"
+readme = "README.md"
+authors = [
+    { name = "Sifatul Rabbi", email = "sifatulrabbii@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.4.0",
+    "safetensors>=0.8.0",
+    "torch>=2.15.0",
+    "transformers>=5",
+]
+
+[project.scripts]
+ai-text-detector = "ai_text_detector:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = ["model: loads the real GPTTrace weights (slow, needs the download)"]
+addopts = "-m 'not model'"
